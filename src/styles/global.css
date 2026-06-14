@@ -1,0 +1,382 @@
+/* ============================================
+   NEURAL PORTFOLIO - GLOBAL STYLES
+   Unique Theme: Cyberpunk Neural Network
+   ============================================ */
+
+:root {
+    /* Primary Colors - Unique Cyber Theme */
+    --primary-bg: #0a0a0f;
+    --secondary-bg: #12121a;
+    --tertiary-bg: #1a1a2e;
+
+    /* Neon Accent Colors */
+    --neon-cyan: #00fff5;
+    --neon-magenta: #ff00ff;
+    --neon-purple: #b400ff;
+    --neon-blue: #0066ff;
+    --neon-green: #00ff66;
+    --neon-orange: #ff6600;
+
+    /* Gradient Colors */
+    --gradient-primary: linear-gradient(135deg, #00fff5 0%, #b400ff 50%, #ff00ff 100%);
+    --gradient-secondary: linear-gradient(135deg, #0066ff 0%, #00fff5 100%);
+    --gradient-accent: linear-gradient(135deg, #ff6600 0%, #ff00ff 100%);
+
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    --text-muted: #606070;
+
+    /* Glow Effects */
+    --glow-cyan: 0 0 20px rgba(0, 255, 245, 0.5), 0 0 40px rgba(0, 255, 245, 0.3);
+    --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+    --glow-purple: 0 0 20px rgba(180, 0, 255, 0.5), 0 0 40px rgba(180, 0, 255, 0.3);
+
+    /* Fonts */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+
+    /* Spacing */
+    --section-padding: 100px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-cyan) var(--primary-bg);
+}
+
+html::-webkit-scrollbar {
+    width: 8px;
+}
+
+html::-webkit-scrollbar-track {
+    background: var(--primary-bg);
+}
+
+html::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
+    border-radius: 4px;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--primary-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Selection */
+::selection {
+    background: var(--neon-cyan);
+    color: var(--primary-bg);
+}
+
+/* Custom Cursor */
+.custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease;
+    mix-blend-mode: difference;
+}
+
+.custom-cursor.hover {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 255, 245, 0.1);
+    border-color: var(--neon-magenta);
+}
+
+.cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--neon-cyan);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10001;
+    transform: translate(-50%, -50%);
+}
+
+/* Canvas Container */
+.canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Main Content */
+.main-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Section Base */
+.section {
+    min-height: 100vh;
+    padding: var(--section-padding) 5%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Grid Background */
+.grid-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 255, 245, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 245, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+/* Scanlines Effect */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.1) 0px,
+            rgba(0, 0, 0, 0.1) 1px,
+            transparent 1px,
+            transparent 2px);
+    opacity: 0.3;
+}
+
+/* Glitch Animation */
+@keyframes glitch {
+
+    0%,
+    100% {
+        transform: translate(0);
+    }
+
+    20% {
+        transform: translate(-2px, 2px);
+    }
+
+    40% {
+        transform: translate(-2px, -2px);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+    }
+}
+
+@keyframes glitchText {
+
+    0%,
+    100% {
+        text-shadow:
+            -2px 0 var(--neon-magenta),
+            2px 0 var(--neon-cyan);
+    }
+
+    25% {
+        text-shadow:
+            2px 0 var(--neon-magenta),
+            -2px 0 var(--neon-cyan);
+    }
+
+    50% {
+        text-shadow:
+            -2px 2px var(--neon-magenta),
+            2px -2px var(--neon-cyan);
+    }
+
+    75% {
+        text-shadow:
+            2px -2px var(--neon-magenta),
+            -2px 2px var(--neon-cyan);
+    }
+}
+
+/* Neon Flicker */
+@keyframes neonFlicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.6;
+    }
+}
+
+/* Float Animation */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+/* Data Stream Animation */
+@keyframes dataStream {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Circuit Line Animation */
+@keyframes circuitFlow {
+    0% {
+        stroke-dashoffset: 1000;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Typing Animation */
+@keyframes typing {
+    from {
+        width: 0
+    }
+
+    to {
+        width: 100%
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent
+    }
+}
+
+/* Hologram Effect */
+@keyframes hologram {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: perspective(500px) rotateY(0deg);
+    }
+
+    25% {
+        opacity: 0.9;
+        transform: perspective(500px) rotateY(2deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: perspective(500px) rotateY(0deg);
+    }
+
+    75% {
+        opacity: 0.9;
+        transform: perspective(500px) rotateY(-2deg);
+    }
+}
+
+/* Utility Classes */
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.neon-border {
+    border: 1px solid var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.glass-effect {
+    background: rgba(18, 18, 26, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 255, 245, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    :root {
+        --section-padding: 60px;
+    }
+
+    .section {
+        padding: var(--section-padding) 4%;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --section-padding: 40px;
+    }
+}
